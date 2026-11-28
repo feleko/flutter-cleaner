@@ -61,7 +61,14 @@ hdiutil create -quiet -volname "Flutter Cleaner" -srcfolder "$STAGE" -fs HFS+ -f
 codesign --sign "$IDENTITY" --timestamp "$DMG"
 
 echo "==> Notarizing (takes a few minutes)"
-xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+RESULT=$(xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait --output-format json)
+STATUS=$(echo "$RESULT" | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin).get("status",""))')
+if [[ "$STATUS" != "Accepted" ]]; then
+  ID=$(echo "$RESULT" | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+  echo "Notarization failed: $STATUS" >&2
+  xcrun notarytool log "$ID" --keychain-profile "$NOTARY_PROFILE" >&2
+  exit 1
+fi
 xcrun stapler staple "$DMG"
 
 echo "==> Verifying"
