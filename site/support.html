@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Flutter Cleaner</title>
+<meta name="description" content="Help and contact for Flutter Cleaner, a macOS app that frees disk space taken by Flutter.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root { --bg: #0a1628; --card: #132a4d; --line: #1f3a63; --text: #e8f0fb; --muted: #a9bbd4; --blue: #13b9fd; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+  a { color: var(--blue); }
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+  .brand img { width: 32px; height: 32px; }
+  .lang a { margin-left: 14px; }
+  article { padding: 40px 0 24px; }
+  article + article { border-top: 1px solid var(--line); }
+  h1 { font-size: clamp(30px, 5vw, 40px); line-height: 1.15; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 32px 0 8px; }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .updated { font-size: 15px; }
+  .lead { color: var(--text); }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Flutter Cleaner</a>
+  </div>
+
+  <article>
+    <h1>Flutter Cleaner Support</h1>
+    <p class="lead">Flutter Cleaner is an app for macOS 14 and later. It finds build and .dart_tool folders in Flutter projects, old pub package versions and Flutter SDK versions from FVM, Puro, asdf and mise, and moves the items you select to the Trash.</p>
+
+    <h2>Contact</h2>
+    <p>Have a question, a problem or an idea? Write to <a href="mailto:filip@radagastconsulting.pl">filip@radagastconsulting.pl</a>. We’ll reply as soon as we can. It helps to include your app and macOS versions and a short description of what happened.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Where do I start?</h3>
+    <p>Open Locations and add your projects folder, such as ~/code. Then you can add the pub cache (~/.pub-cache) and version manager folders: ~/fvm, ~/.puro, ~/.asdf or ~/.local/share/mise. Click Scan locations, select items and move them to the Trash.</p>
+    <h3>Why didn’t my free space go up right away?</h3>
+    <p>Items go to the Trash, so they still take up space. Empty the Trash in Finder once you’re sure you don’t need them.</p>
+    <h3>What does the padlock next to an item mean?</h3>
+    <p>The item is protected. Usually it’s a Flutter version used by one of your projects or selected globally in a version manager. The reason is shown under the item’s name. To remove it anyway, turn on Unlock everything. That’s at your own risk: the project will need that version installed again.</p>
+    <h3>Why are my asdf or mise versions locked?</h3>
+    <p>The app needs to read your global version file (~/.tool-versions or ~/.config/mise/config.toml) to know which version your shell uses. Click Share home folder… next to the version and select your home folder. The app only reads those two files.</p>
+    <h3>How do I restore an item?</h3>
+    <p>Open the Trash in Finder, right-click the item and choose Put Back. You can also regenerate build and .dart_tool folders with flutter pub get or flutter build, and reinstall a Flutter version with its manager, for example fvm install.</p>
+    <h3>A location shows a warning.</h3>
+    <p>Access to the folder has expired or the drive is disconnected. In Locations, click Share again and choose the same folder.</p>
+    <h3>Does the app send my data anywhere?</h3>
+    <p>No. Everything stays on your Mac. See the <a href="privacy.html">privacy policy</a> for details.</p>
+  </article>
+
+</div>
+<footer>
+  <div class="wrap">© 2026 Filip Woźniczak · <a href="./">Flutter Cleaner</a> · <a href="privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>

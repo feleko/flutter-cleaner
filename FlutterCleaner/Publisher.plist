@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>TipProductIDs</key><string>com.radagast.fluttercleaner.tip.small,com.radagast.fluttercleaner.tip.medium,com.radagast.fluttercleaner.tip.large</string>
+<key>TipURL</key><string>https://buymeacoffee.com/feleko_zg</string>
+<key>AppStoreID</key><string>6840311734</string>
+<key>Website</key><string>https://apps.apple.com/app/id6840311734</string>
+</dict></plist>

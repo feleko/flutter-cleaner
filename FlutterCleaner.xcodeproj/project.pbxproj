@@ -1,0 +1,536 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3379383C9FDB4D661BFB38DC /* PubCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = E491E6F173BED22F5EC6B8B2 /* PubCache.swift */; };
+		547AE4DBBABA5529499E6BFA /* Publisher.plist in Resources */ = {isa = PBXBuildFile; fileRef = 6E63CBECB8067AC1A17C9D46 /* Publisher.plist */; };
+		6AD0F38E0A49E1D403328200 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A5D538B4AF85C09D7DFBD6C7 /* Cocoa.framework */; };
+		6E600E01998BC83166DC3EC1 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCFCCE07FAB7DB1C134391F /* Scanner.swift */; };
+		773729F83BFEF15D1E680753 /* ScanResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 578CA6F2469DDD88B6C1B043 /* ScanResultsView.swift */; };
+		805FE81A8CD53045612ABDE7 /* Yams in Frameworks */ = {isa = PBXBuildFile; productRef = 8F1EF0EF6B886E2CEB40F9F0 /* Yams */; };
+		B2864FFA5EA7DA1A0BAC8A69 /* FlutterCleanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041A0EBC1B5631D8D599E244 /* FlutterCleanerApp.swift */; };
+		C003BFFF05B10FE5B4A16CB3 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A5D538B4AF85C09D7DFBD6C7 /* Cocoa.framework */; };
+		CD3E91219E7DFF7E3CB036F2 /* Pubspec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46FF1C19FD25E625F890AC41 /* Pubspec.swift */; };
+		DB296BD49E13C884BF2BAEA3 /* ScanModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2356C4A5C3AE2EB8EA52ABB /* ScanModel.swift */; };
+		DD08000000000000000000B1 /* TipStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD08000000000000000000F1 /* TipStoreTests.swift */; };
+		DD09000000000000000000B1 /* StoreScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD09000000000000000000F1 /* StoreScreenshots.swift */; };
+		DD06000000000000000000B1 /* SidebarNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD06000000000000000000F1 /* SidebarNavigationTests.swift */; };
+		E6DD573A76A19ECBE8EE0026 /* ScanRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB068FEB737D92AE7BD50BF0 /* ScanRegressionTests.swift */; };
+		F11003075A318785B7629998 /* SupportBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F0F11A657AD3097890C95C /* SupportBar.swift */; };
+		CC0180137883431200000002 /* FlutterSDK.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0180137883431200000001 /* FlutterSDK.swift */; };
+		DD010000000000000000000B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD010000000000000000000A /* Theme.swift */; };
+		DD020000000000000000000B /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD020000000000000000000A /* History.swift */; };
+		DD030000000000000000000B /* CleanupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD030000000000000000000A /* CleanupViews.swift */; };
+		DD040000000000000000000B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD040000000000000000000A /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		772D659B8D81BDA1E57A94CF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F74D904661A9265E8E0B7775 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA5FE99B65B70F6C50DF4F2C;
+			remoteInfo = FlutterCleaner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		041A0EBC1B5631D8D599E244 /* FlutterCleanerApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlutterCleanerApp.swift; sourceTree = "<group>"; };
+		10A8C03B7EAB622562DA6353 /* FlutterCleanerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlutterCleanerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		185A95A4A1E8D560C8FE4363 /* FlutterCleaner.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FlutterCleaner.entitlements; sourceTree = "<group>"; };
+		46FF1C19FD25E625F890AC41 /* Pubspec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pubspec.swift; sourceTree = "<group>"; };
+		578CA6F2469DDD88B6C1B043 /* ScanResultsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanResultsView.swift; sourceTree = "<group>"; };
+		6CCFCCE07FAB7DB1C134391F /* Scanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Scanner.swift; sourceTree = "<group>"; };
+		DD07000000000000000000F1 /* Tips.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tips.storekit; sourceTree = "<group>"; };
+		6E63CBECB8067AC1A17C9D46 /* Publisher.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Publisher.plist; sourceTree = "<group>"; };
+		7D27191DF87C68C9A3146B01 /* FlutterCleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlutterCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5D538B4AF85C09D7DFBD6C7 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		D2356C4A5C3AE2EB8EA52ABB /* ScanModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanModel.swift; sourceTree = "<group>"; };
+		E3F0F11A657AD3097890C95C /* SupportBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SupportBar.swift; sourceTree = "<group>"; };
+		CC0180137883431200000001 /* FlutterSDK.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlutterSDK.swift; sourceTree = "<group>"; };
+		E491E6F173BED22F5EC6B8B2 /* PubCache.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PubCache.swift; sourceTree = "<group>"; };
+		DD08000000000000000000F1 /* TipStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TipStoreTests.swift; sourceTree = "<group>"; };
+		DD09000000000000000000F1 /* StoreScreenshots.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreScreenshots.swift; sourceTree = "<group>"; };
+		DD06000000000000000000F1 /* SidebarNavigationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SidebarNavigationTests.swift; sourceTree = "<group>"; };
+		FB068FEB737D92AE7BD50BF0 /* ScanRegressionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanRegressionTests.swift; sourceTree = "<group>"; };
+		DD010000000000000000000A /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		DD020000000000000000000A /* History.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		DD030000000000000000000A /* CleanupViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CleanupViews.swift; sourceTree = "<group>"; };
+		DD040000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B4A5BD1AED283C458D8025F8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C003BFFF05B10FE5B4A16CB3 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E177C0BEC1964C93EA799F04 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6AD0F38E0A49E1D403328200 /* Cocoa.framework in Frameworks */,
+				805FE81A8CD53045612ABDE7 /* Yams in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		41DD2795A7AD67DBF3592583 = {
+			isa = PBXGroup;
+			children = (
+				B122524B0501D3A2B8F32E4F /* Products */,
+				9AD122F99916C610F386E143 /* Frameworks */,
+				E6D983D794BA8F89C17CA62E /* FlutterCleaner */,
+				BF8FA5731C6B6ADCBD0A181F /* FlutterCleanerTests */,
+			);
+			sourceTree = "<group>";
+		};
+		9AD122F99916C610F386E143 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A020250C792689DECEEABB3B /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A020250C792689DECEEABB3B /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				A5D538B4AF85C09D7DFBD6C7 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		B122524B0501D3A2B8F32E4F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7D27191DF87C68C9A3146B01 /* FlutterCleaner.app */,
+				10A8C03B7EAB622562DA6353 /* FlutterCleanerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BF8FA5731C6B6ADCBD0A181F /* FlutterCleanerTests */ = {
+			isa = PBXGroup;
+			children = (
+				FB068FEB737D92AE7BD50BF0 /* ScanRegressionTests.swift */,
+				DD06000000000000000000F1 /* SidebarNavigationTests.swift */,
+				DD08000000000000000000F1 /* TipStoreTests.swift */,
+				DD09000000000000000000F1 /* StoreScreenshots.swift */,
+			);
+			name = FlutterCleanerTests;
+			path = FlutterCleanerTests;
+			sourceTree = "<group>";
+		};
+		E6D983D794BA8F89C17CA62E /* FlutterCleaner */ = {
+			isa = PBXGroup;
+			children = (
+				041A0EBC1B5631D8D599E244 /* FlutterCleanerApp.swift */,
+				D2356C4A5C3AE2EB8EA52ABB /* ScanModel.swift */,
+				6CCFCCE07FAB7DB1C134391F /* Scanner.swift */,
+				185A95A4A1E8D560C8FE4363 /* FlutterCleaner.entitlements */,
+				E491E6F173BED22F5EC6B8B2 /* PubCache.swift */,
+				46FF1C19FD25E625F890AC41 /* Pubspec.swift */,
+				578CA6F2469DDD88B6C1B043 /* ScanResultsView.swift */,
+				E3F0F11A657AD3097890C95C /* SupportBar.swift */,
+				CC0180137883431200000001 /* FlutterSDK.swift */,
+				DD030000000000000000000A /* CleanupViews.swift */,
+				DD020000000000000000000A /* History.swift */,
+				DD010000000000000000000A /* Theme.swift */,
+				6E63CBECB8067AC1A17C9D46 /* Publisher.plist */,
+				DD07000000000000000000F1 /* Tips.storekit */,
+				DD040000000000000000000A /* Assets.xcassets */,
+			);
+			name = FlutterCleaner;
+			path = FlutterCleaner;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9722B853D45477822A34CCE8 /* FlutterCleanerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4CFBD5EDFA922B91589A811A /* Build configuration list for PBXNativeTarget "FlutterCleanerTests" */;
+			buildPhases = (
+				DB70F68F9452BB83E2995589 /* Sources */,
+				B4A5BD1AED283C458D8025F8 /* Frameworks */,
+				9A094CC6224CB350B4BAA8A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				947D05B29E4BBFF345233524 /* PBXTargetDependency */,
+			);
+			name = FlutterCleanerTests;
+			productName = FlutterCleanerTests;
+			productReference = 10A8C03B7EAB622562DA6353 /* FlutterCleanerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BA5FE99B65B70F6C50DF4F2C /* FlutterCleaner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D5E4A3C5FB101037DC943AAF /* Build configuration list for PBXNativeTarget "FlutterCleaner" */;
+			buildPhases = (
+				04E4B4E6DFEF7C25EA7CB2D4 /* Sources */,
+				E177C0BEC1964C93EA799F04 /* Frameworks */,
+				B497E5E491E7B687253EEA28 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlutterCleaner;
+			packageProductDependencies = (
+				8F1EF0EF6B886E2CEB40F9F0 /* Yams */,
+			);
+			productName = FlutterCleaner;
+			productReference = 7D27191DF87C68C9A3146B01 /* FlutterCleaner.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F74D904661A9265E8E0B7775 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = AD3024FA51956528080FEE40 /* Build configuration list for PBXProject "FlutterCleaner" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 41DD2795A7AD67DBF3592583;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				BFF0E618322DF94E6E2CB0BC /* XCRemoteSwiftPackageReference "Yams" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B122524B0501D3A2B8F32E4F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BA5FE99B65B70F6C50DF4F2C /* FlutterCleaner */,
+				9722B853D45477822A34CCE8 /* FlutterCleanerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9A094CC6224CB350B4BAA8A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B497E5E491E7B687253EEA28 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				547AE4DBBABA5529499E6BFA /* Publisher.plist in Resources */,
+				DD040000000000000000000B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04E4B4E6DFEF7C25EA7CB2D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2864FFA5EA7DA1A0BAC8A69 /* FlutterCleanerApp.swift in Sources */,
+				DB296BD49E13C884BF2BAEA3 /* ScanModel.swift in Sources */,
+				6E600E01998BC83166DC3EC1 /* Scanner.swift in Sources */,
+				3379383C9FDB4D661BFB38DC /* PubCache.swift in Sources */,
+				CD3E91219E7DFF7E3CB036F2 /* Pubspec.swift in Sources */,
+				773729F83BFEF15D1E680753 /* ScanResultsView.swift in Sources */,
+				F11003075A318785B7629998 /* SupportBar.swift in Sources */,
+				CC0180137883431200000002 /* FlutterSDK.swift in Sources */,
+				DD030000000000000000000B /* CleanupViews.swift in Sources */,
+				DD020000000000000000000B /* History.swift in Sources */,
+				DD010000000000000000000B /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB70F68F9452BB83E2995589 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6DD573A76A19ECBE8EE0026 /* ScanRegressionTests.swift in Sources */,
+				DD06000000000000000000B1 /* SidebarNavigationTests.swift in Sources */,
+				DD08000000000000000000B1 /* TipStoreTests.swift in Sources */,
+				DD09000000000000000000B1 /* StoreScreenshots.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		947D05B29E4BBFF345233524 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FlutterCleaner;
+			target = BA5FE99B65B70F6C50DF4F2C /* FlutterCleaner */;
+			targetProxy = 772D659B8D81BDA1E57A94CF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00264121F762767D9352A467 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		010034A80BC3FBD0BFF090EF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FlutterCleaner/FlutterCleaner.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = RGU5NFS65L;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Filip Woźniczak";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radagast.fluttercleaner;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1D7E2BA9D542CE917589524B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		53DC669D3DA8713C3E0C816C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FlutterCleaner/FlutterCleaner.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = RGU5NFS65L;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Filip Woźniczak";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radagast.fluttercleaner;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8C054B1BF79D33B3D9DBDA24 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radagast.fluttercleaner.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FlutterCleaner.app/Contents/MacOS/FlutterCleaner";
+			};
+			name = Release;
+		};
+		E8FA773CCA4AF4EBD5B1D573 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.radagast.fluttercleaner.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FlutterCleaner.app/Contents/MacOS/FlutterCleaner";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4CFBD5EDFA922B91589A811A /* Build configuration list for PBXNativeTarget "FlutterCleanerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C054B1BF79D33B3D9DBDA24 /* Release */,
+				E8FA773CCA4AF4EBD5B1D573 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD3024FA51956528080FEE40 /* Build configuration list for PBXProject "FlutterCleaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00264121F762767D9352A467 /* Debug */,
+				1D7E2BA9D542CE917589524B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D5E4A3C5FB101037DC943AAF /* Build configuration list for PBXNativeTarget "FlutterCleaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53DC669D3DA8713C3E0C816C /* Release */,
+				010034A80BC3FBD0BFF090EF /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BFF0E618322DF94E6E2CB0BC /* XCRemoteSwiftPackageReference "Yams" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/jpsim/Yams.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.2.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F1EF0EF6B886E2CEB40F9F0 /* Yams */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BFF0E618322DF94E6E2CB0BC /* XCRemoteSwiftPackageReference "Yams" */;
+			productName = Yams;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F74D904661A9265E8E0B7775 /* Project object */;
+}

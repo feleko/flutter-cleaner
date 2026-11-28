@@ -1,0 +1,75 @@
+{
+  "identifier": "6C1A2B3D",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "6740000001",
+      "localizations": [
+        {
+          "description": "A small coffee for the developer of Flutter Cleaner.",
+          "displayName": "Small coffee",
+          "locale": "en_US"
+        },
+        {
+          "description": "Mała kawa dla autora Flutter Cleaner.",
+          "displayName": "Mała kawa",
+          "locale": "pl"
+        }
+      ],
+      "productID": "com.radagast.fluttercleaner.tip.small",
+      "referenceName": "Tip small",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "6740000002",
+      "localizations": [
+        {
+          "description": "A medium coffee for the developer of Flutter Cleaner.",
+          "displayName": "Medium coffee",
+          "locale": "en_US"
+        },
+        {
+          "description": "Średnia kawa dla autora Flutter Cleaner.",
+          "displayName": "Średnia kawa",
+          "locale": "pl"
+        }
+      ],
+      "productID": "com.radagast.fluttercleaner.tip.medium",
+      "referenceName": "Tip medium",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "6740000003",
+      "localizations": [
+        {
+          "description": "A large coffee for the developer of Flutter Cleaner.",
+          "displayName": "Large coffee",
+          "locale": "en_US"
+        },
+        {
+          "description": "Duża kawa dla autora Flutter Cleaner.",
+          "displayName": "Duża kawa",
+          "locale": "pl"
+        }
+      ],
+      "productID": "com.radagast.fluttercleaner.tip.large",
+      "referenceName": "Tip large",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "pl",
+    "_storefront": "POL"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

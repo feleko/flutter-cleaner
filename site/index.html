@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter Cleaner for macOS</title>
+<meta name="description" content="Free up the disk space Flutter takes on your Mac: build folders, .dart_tool, old pub packages and unused Flutter SDK versions. Everything goes to the Trash.">
+<meta property="og:title" content="Flutter Cleaner for macOS">
+<meta property="og:description" content="Reclaim gigabytes taken by Flutter builds, pub cache and SDK versions.">
+<meta property="og:image" content="img/2-cleanup.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root {
+    --bg: #0a1628;
+    --bg-2: #0f2140;
+    --card: #132a4d;
+    --line: #1f3a63;
+    --text: #e8f0fb;
+    --muted: #9fb3cf;
+    --blue: #13b9fd;
+    --blue-2: #0468d7;
+    --green: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 50% -10%, #1b4c8f 0%, transparent 60%), var(--bg);
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header.wrap { padding-top: 72px; padding-bottom: 24px; text-align: center; }
+  .icon { width: 112px; height: 112px; filter: drop-shadow(0 12px 30px rgba(19,185,253,.35)); }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 20px 0 14px; letter-spacing: -.02em; }
+  .lead { font-size: clamp(18px, 2.4vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 34px 0 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 22px; border-radius: 12px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text); background: var(--card);
+    transition: background-color .2s, border-color .2s;
+  }
+  .btn:hover { border-color: var(--blue); }
+  .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .btn.primary { background: linear-gradient(180deg, var(--blue), var(--blue-2)); border-color: transparent; color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .note { color: var(--muted); font-size: 14px; text-align: center; }
+
+  .hero-shot { margin: 40px auto 0; max-width: 1000px; }
+  .hero-shot img, .shots img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+
+  section.wrap { padding-top: 64px; padding-bottom: 64px; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 28px; text-align: center; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--blue); }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+  pre {
+    background: #07101e; border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; overflow-x: auto; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #cfe3ff;
+  }
+  .build { max-width: 720px; margin: 0 auto; }
+  .build ol { color: var(--muted); padding-left: 20px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img class="icon" src="img/icon.png" alt="Flutter Cleaner app icon" width="112" height="112">
+  <h1>Reclaim the space<br>Flutter takes on your Mac</h1>
+  <p class="lead">Flutter Cleaner finds build folders, <code>.dart_tool</code> caches, old pub packages and Flutter SDK versions no project needs, and moves the ones you pick to the Trash.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/feleko/flutter-cleaner/releases/latest/download/FlutterCleaner.dmg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+      Download DMG
+    </a>
+    <a class="btn" href="https://apps.apple.com/app/id6840311734">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg>
+      Mac App Store
+    </a>
+    <a class="btn" href="https://github.com/feleko/flutter-cleaner">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      Source on GitHub
+    </a>
+  </div>
+  <p class="note">Free and open source · macOS 14 or later · Apple silicon and Intel</p>
+
+  <div class="hero-shot">
+    <img src="img/2-cleanup.jpg" alt="Flutter Cleaner showing 20.11 GB moved to the Trash" width="1600" height="1000">
+  </div>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="what">
+    <h2 id="what">What it cleans</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="dot"></span>Project builds</h3><p><code>build</code> and <code>.dart_tool</code> folders in every Flutter project and monorepo you point it at.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Pub packages</h3><p>Old package versions in <code>~/.pub-cache</code>. Packages used by global tools stay protected.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#a78bfa"></span>Flutter SDKs</h3><p>Versions from FVM, Puro, asdf and mise. Each one shows which projects still use it.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--green)"></span>Safe by default</h3><p>SDKs in use are locked, every item is checked again before cleanup, and everything goes to the Trash.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="look">
+    <h2 id="look">A closer look</h2>
+    <div class="shots">
+      <img src="img/1-results.jpg" alt="Scan results grouped into projects, pub packages and Flutter versions" width="1600" height="1000" loading="lazy">
+      <img src="img/4-safe.jpg" alt="Flutter versions used by projects are locked" width="1600" height="1000" loading="lazy">
+      <img src="img/3-history.jpg" alt="History with total space reclaimed and a monthly chart" width="1600" height="1000" loading="lazy">
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="build">
+    <div class="build">
+      <h2 id="build">Build it yourself</h2>
+      <pre><code>git clone https://github.com/feleko/flutter-cleaner.git
+cd flutter-cleaner
+open FlutterCleaner.xcodeproj</code></pre>
+      <ol>
+        <li>In <strong>Signing &amp; Capabilities</strong>, choose your own team or <em>Sign to Run Locally</em>.</li>
+        <li>Press <strong>⌘R</strong>. Xcode 16 or later is required.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Filip Woźniczak · GPL-3.0 License</span>
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/feleko/flutter-cleaner">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
