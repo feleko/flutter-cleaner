@@ -56,6 +56,7 @@ final class StoreScreenshots: XCTestCase {
 
     private func session(_ monthsAgo: Int, _ items: [(String, Int64, FlutterCleaner.Category)]) -> CleanupSession {
         var s = CleanupSession()
+        s.trashed = false
         s.date = Calendar.current.date(byAdding: .day, value: -monthsAgo * 30 - 3, to: Date()) ?? Date()
         s.moved = items.map { .init(name: $0.0, path: "/Users/dev/code/" + $0.0, bytes: $0.1, category: $0.2) }
         return s
@@ -159,7 +160,7 @@ final class StoreScreenshots: XCTestCase {
             }
             try save("\(language)-2-cleanup",
                      headline: l("Reclaim gigabytes in one click", "Odzyskaj gigabajty jednym kliknięciem"),
-                     sub: l("Everything goes to the Trash, and the app shows exactly how much you gained", "Wszystko trafia do Kosza, a aplikacja pokazuje, ile miejsca odzyskano"),
+                     sub: l("Every item is checked again before it goes, and the app shows exactly how much you gained", "Każda pozycja jest sprawdzana przed usunięciem, a aplikacja pokazuje, ile miejsca odzyskano"),
                      dark: false) {
                 ZStack {
                     ContentView(model: model).defaultAppStorage(defaults).environment(\.locale, l.locale)

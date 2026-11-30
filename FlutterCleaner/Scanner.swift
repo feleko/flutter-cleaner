@@ -271,9 +271,25 @@ final class Scanner {
 }
 
 
-/// Moves one item to the Trash. Tests inject a replacement so nothing lands in the user's real Trash.
+/// Removes one verified item. Tests inject a replacement so nothing is really deleted or lands in the user's Trash.
 typealias TrashOperation = @Sendable (URL) throws -> Void
 let systemTrash: TrashOperation = { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) }
+/// Deletes permanently. The folder is first renamed next to itself in one atomic step, so tools never
+/// see a half-deleted SDK or build folder under its real name if deletion stops partway.
+let systemDelete: TrashOperation = { url in
+    let staging = url.deletingLastPathComponent().appendingPathComponent(".flutter-cleaner-deleting-" + UUID().uuidString)
+    try FileManager.default.moveItem(at: url, to: staging)
+    do { try FileManager.default.removeItem(at: staging) }
+    catch { throw CleanupError.partiallyDeleted(staging.path, error.localizedDescription) }
+}
+
+/// Deletion started but could not finish; the leftover folder is reported so the user can remove it.
+enum CleanupError: LocalizedError {
+    case partiallyDeleted(String, String)
+    var errorDescription: String? {
+        switch self { case .partiallyDeleted(let path, let reason): return reason + " · " + path }
+    }
+}
 
 /// Why a selected item was left in place during cleanup.
 enum CleanupSkip: String, Error {

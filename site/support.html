@@ -37,22 +37,22 @@
 
   <article>
     <h1>Flutter Cleaner Support</h1>
-    <p class="lead">Flutter Cleaner is an app for macOS 14 and later. It finds build and .dart_tool folders in Flutter projects, old pub package versions and Flutter SDK versions from FVM, Puro, asdf and mise, and moves the items you select to the Trash.</p>
+    <p class="lead">Flutter Cleaner is an app for macOS 14 and later. It finds build and .dart_tool folders in Flutter projects, old pub package versions and Flutter SDK versions from FVM, Puro, asdf and mise, and removes the items you select.</p>
 
     <h2>Contact</h2>
     <p>Have a question, a problem or an idea? Write to <a href="mailto:filip@radagastconsulting.pl">filip@radagastconsulting.pl</a>. We’ll reply as soon as we can. It helps to include your app and macOS versions and a short description of what happened.</p>
 
     <h2>Frequently asked questions</h2>
     <h3>Where do I start?</h3>
-    <p>Open Locations and add your projects folder, such as ~/code. Then you can add the pub cache (~/.pub-cache) and version manager folders: ~/fvm, ~/.puro, ~/.asdf or ~/.local/share/mise. Click Scan locations, select items and move them to the Trash.</p>
-    <h3>Why didn’t my free space go up right away?</h3>
-    <p>Items go to the Trash, so they still take up space. Empty the Trash in Finder once you’re sure you don’t need them.</p>
+    <p>Open Locations and add your projects folder, such as ~/code. Then you can add the pub cache (~/.pub-cache) and version manager folders: ~/fvm, ~/.puro, ~/.asdf or ~/.local/share/mise. Click Scan locations, select items and delete them.</p>
+    <h3>Can I get deleted items back?</h3>
+    <p>By default items are deleted permanently and the space is freed right away. If you want a way back, open Settings and turn on Move to Trash instead of deleting. Items then go to the Trash and keep using space until you empty it in Finder.</p>
     <h3>What does the padlock next to an item mean?</h3>
     <p>The item is protected. Usually it’s a Flutter version used by one of your projects or selected globally in a version manager. The reason is shown under the item’s name. To remove it anyway, turn on Unlock everything. That’s at your own risk: the project will need that version installed again.</p>
     <h3>Why are my asdf or mise versions locked?</h3>
     <p>The app needs to read your global version file (~/.tool-versions or ~/.config/mise/config.toml) to know which version your shell uses. Click Share home folder… next to the version and select your home folder. The app only reads those two files.</p>
     <h3>How do I restore an item?</h3>
-    <p>Open the Trash in Finder, right-click the item and choose Put Back. You can also regenerate build and .dart_tool folders with flutter pub get or flutter build, and reinstall a Flutter version with its manager, for example fvm install.</p>
+    <p>If you use the Trash option, open the Trash in Finder, right-click the item and choose Put Back. Otherwise regenerate build and .dart_tool folders with flutter pub get or flutter build, and reinstall a Flutter version with its manager, for example fvm install.</p>
     <h3>A location shows a warning.</h3>
     <p>Access to the folder has expired or the drive is disconnected. In Locations, click Share again and choose the same folder.</p>
     <h3>Does the app send my data anywhere?</h3>

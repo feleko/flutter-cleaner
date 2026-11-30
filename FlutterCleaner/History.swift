@@ -1,7 +1,7 @@
 import Foundation
 import UserNotifications
 
-/// One completed cleanup. Only items that actually reached the Trash are counted,
+/// One completed cleanup. Only items that were actually removed are counted,
 /// so repeating an operation cannot inflate the totals.
 struct CleanupSession: Codable, Identifiable, Hashable {
     struct Item: Codable, Hashable {
@@ -27,6 +27,9 @@ struct CleanupSession: Codable, Identifiable, Hashable {
     var moved: [Item] = []
     var skipped: [Skip] = []
     var volumes: [Volume] = []
+    /// Whether items went to the Trash. Sessions saved before permanent deletion existed have no value and used the Trash.
+    var trashed: Bool? = nil
+    var wentToTrash: Bool { trashed ?? true }
     var movedBytes: Int64 { moved.reduce(0) { $0 + $1.bytes } }
 }
 
@@ -104,7 +107,7 @@ enum Reminders {
         let content = UNMutableNotificationContent()
         content.title = l("Time to free up disk space", "Czas zwolnić miejsce na dysku")
         content.body = total > 0
-            ? l("You have moved ", "Do tej pory przeniesiono do Kosza ") + l.bytes(total) + l(" to Trash so far. Scan your Flutter projects again?", ". Przeskanować projekty Flutter ponownie?")
+            ? l("You have cleaned ", "Do tej pory wyczyszczono ") + l.bytes(total) + l(" so far. Scan your Flutter projects again?", ". Przeskanować projekty Flutter ponownie?")
             : l("Scan your Flutter projects and SDKs to see what can be removed.", "Przeskanuj projekty i SDK Flutter, aby sprawdzić, co można usunąć.")
         content.sound = .default
         content.categoryIdentifier = category

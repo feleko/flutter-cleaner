@@ -651,4 +651,39 @@ extension ScanRegressionTests {
         XCTAssertEqual(model.lastCleanup?.moved.count, 1)
         XCTAssertFalse(fm.fileExists(atPath: directory.path))
     }
+
+    // Permanent deletion is the default; the Trash is opt-in.
+
+    func testSystemDeleteRemovesFolderWithoutLeftovers() throws {
+        let file = try write("project/build/app/outputs/flutter-apk/app.apk", "apk")
+        let build = root.appendingPathComponent("project/build")
+        try fm.setAttributes([.posixPermissions: 0o444], ofItemAtPath: file.path)
+        try systemDelete(build)
+        XCTAssertFalse(fm.fileExists(atPath: build.path))
+        XCTAssertEqual(try fm.contentsOfDirectory(atPath: root.appendingPathComponent("project").path), [])
+    }
+
+    @MainActor func testCleanupDeletesPermanentlyByDefault() async throws {
+        let directory = try install(.fvm, "3.10.0")
+        let store = root.appendingPathComponent("FVM")
+        let report = try Scanner { _ in }.scan([ScanRoot(url: store, kind: .fvm)])
+        let model = try model([(.fvm, store)])
+        XCTAssertFalse(model.usesTrash)
+        model.trashItem = nil
+        model.report = report
+        model.trash(report.findings, force: true)
+        try await waitUntil { !model.running }
+        XCTAssertEqual(model.lastCleanup?.moved.count, 1)
+        XCTAssertEqual(model.lastCleanup?.trashed, false)
+        XCTAssertEqual(model.history.lastSession?.wentToTrash, false)
+        XCTAssertFalse(fm.fileExists(atPath: directory.path))
+        XCTAssertEqual(try fm.contentsOfDirectory(atPath: trashDir.path), [], "nothing should go to the Trash")
+        XCTAssertFalse(try fm.contentsOfDirectory(atPath: directory.deletingLastPathComponent().path).contains { $0.hasPrefix(".flutter-cleaner-deleting-") })
+    }
+
+    func testOldSessionsWithoutModeCountAsTrash() throws {
+        let json = #"{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","date":0,"moved":[],"skipped":[],"volumes":[]}"#
+        let session = try JSONDecoder().decode(CleanupSession.self, from: Data(json.utf8))
+        XCTAssertTrue(session.wentToTrash)
+    }
 }

@@ -23,10 +23,10 @@ struct SupportBar: View {
         HStack(spacing: 9) {
             HStack(spacing: 6) {
                 Image(systemName: "sparkles").foregroundStyle(Palette.reclaimed)
-                Text(t("Moved to Trash: ", "Przeniesiono do Kosza: ") + totalCleaned.formatted(.byteCount(style: .file).locale(Locale(identifier: language))))
+                Text(t("Cleaned: ", "Wyczyszczono: ") + totalCleaned.formatted(.byteCount(style: .file).locale(Locale(identifier: language))))
                     .monospacedDigit().fontWeight(.medium)
             }
-            .help(t("Total of completed cleanups. Space is freed when you empty the Trash.", "Suma zakończonych czyszczeń. Miejsce zwolni się po opróżnieniu Kosza."))
+            .help(t("Total of completed cleanups. Items moved to the Trash free space once you empty it.", "Suma zakończonych czyszczeń. Pozycje przeniesione do Kosza zwolnią miejsce po jego opróżnieniu."))
             .accessibilityElement(children: .combine)
             Spacer()
             if tipsAvailable {

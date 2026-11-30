@@ -6,7 +6,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/feleko_zg)
 
-A macOS app that frees disk space taken by Flutter: project `build` and `.dart_tool` folders, old pub packages and unused Flutter SDK versions (FVM, Puro, asdf, mise). Everything goes to the Trash.
+A macOS app that frees disk space taken by Flutter: project `build` and `.dart_tool` folders, old pub packages and unused Flutter SDK versions (FVM, Puro, asdf, mise). Selected items are deleted permanently by default; Settings can switch cleanup to the Trash.
 
 [Website](https://feleko.github.io/flutter-cleaner/) · [Download DMG](https://github.com/feleko/flutter-cleaner/releases/latest) · [Mac App Store](https://apps.apple.com/app/id6840311734)
 

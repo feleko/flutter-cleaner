@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flutter Cleaner for macOS</title>
-<meta name="description" content="Free up the disk space Flutter takes on your Mac: build folders, .dart_tool, old pub packages and unused Flutter SDK versions. Everything goes to the Trash.">
+<meta name="description" content="Free up the disk space Flutter takes on your Mac: build folders, .dart_tool, old pub packages and unused Flutter SDK versions. SDKs your projects use stay protected.">
 <meta property="og:title" content="Flutter Cleaner for macOS">
 <meta property="og:description" content="Reclaim gigabytes taken by Flutter builds, pub cache and SDK versions.">
 <meta property="og:image" content="img/2-cleanup.jpg">
@@ -87,7 +87,7 @@
 <header class="wrap">
   <img class="icon" src="img/icon.png" alt="Flutter Cleaner app icon" width="112" height="112">
   <h1>Reclaim the space<br>Flutter takes on your Mac</h1>
-  <p class="lead">Flutter Cleaner finds build folders, <code>.dart_tool</code> caches, old pub packages and Flutter SDK versions no project needs, and moves the ones you pick to the Trash.</p>
+  <p class="lead">Flutter Cleaner finds build folders, <code>.dart_tool</code> caches, old pub packages and Flutter SDK versions no project needs, and deletes the ones you pick, or moves them to the Trash if you prefer.</p>
 
   <div class="actions">
     <a class="btn primary" href="https://github.com/feleko/flutter-cleaner/releases/latest/download/FlutterCleaner.dmg">
@@ -121,7 +121,7 @@
       <div class="card"><h3><span class="dot"></span>Project builds</h3><p><code>build</code> and <code>.dart_tool</code> folders in every Flutter project and monorepo you point it at.</p></div>
       <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Pub packages</h3><p>Old package versions in <code>~/.pub-cache</code>. Packages used by global tools stay protected.</p></div>
       <div class="card"><h3><span class="dot" style="background:#a78bfa"></span>Flutter SDKs</h3><p>Versions from FVM, Puro, asdf and mise. Each one shows which projects still use it.</p></div>
-      <div class="card"><h3><span class="dot" style="background:var(--green)"></span>Safe by default</h3><p>SDKs in use are locked, every item is checked again before cleanup, and everything goes to the Trash.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--green)"></span>Safe by default</h3><p>SDKs in use are locked, every item is checked again right before it is removed, and you can choose the Trash instead of permanent deletion.</p></div>
     </div>
   </section>
 

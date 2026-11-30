@@ -23,6 +23,8 @@ struct ScanResultsView: View {
     @State private var askingForce = false
     /// Full-cleanup mode: unlocks everything that tools regenerate or download again.
     @AppStorage("fullCleanup") private var force = false
+    /// Off by default: selected items are deleted permanently.
+    @AppStorage("useTrash") private var useTrash = false
 
     private var l: L10n { L10n(language: language) }
 
@@ -114,8 +116,8 @@ struct ScanResultsView: View {
             Button(l("Unlock at my own risk", "Odblokuj na moje ryzyko"), role: .destructive) { force = true }
             Button(l("Cancel", "Anuluj"), role: .cancel) { }
         } message: {
-            Text(l("Flutter versions used by projects, your global version, pub packages of global tools and build folders without Flutter markers become selectable. All of them can be downloaded or generated again, but affected projects will need fvm install / puro create / flutter pub get first. Items still go to the Trash.",
-                   "Do wyboru staną się wersje Flutter używane przez projekty, Twoja wersja globalna, pakiety pub narzędzi globalnych i katalogi build bez znaczników Fluttera. Wszystko da się ponownie pobrać lub wygenerować, ale projekty, których to dotyczy, będą najpierw wymagały fvm install / puro create / flutter pub get. Pozycje nadal trafiają do Kosza."))
+            Text(l("Flutter versions used by projects, your global version, pub packages of global tools and build folders without Flutter markers become selectable. All of them can be downloaded or generated again, but affected projects will need fvm install / puro create / flutter pub get first.",
+                   "Do wyboru staną się wersje Flutter używane przez projekty, Twoja wersja globalna, pakiety pub narzędzi globalnych i katalogi build bez znaczników Fluttera. Wszystko da się ponownie pobrać lub wygenerować, ale projekty, których to dotyczy, będą najpierw wymagały fvm install / puro create / flutter pub get."))
         }
         .onAppear { if screenshot.expandSDKs { expanded = [.sdk] } }
         .onChange(of: force) { _, on in
@@ -421,14 +423,16 @@ struct ScanResultsView: View {
 
     private func actionTitle(_ count: Int, _ sum: Int64) -> String {
         count == 0 ? l("Select items to clean", "Zaznacz pozycje do wyczyszczenia")
-                   : l("Move ", "Przenieś ") + l.folders(count) + l(" to Trash · ", " do Kosza · ") + l.bytes(sum)
+                   : useTrash ? l("Move ", "Przenieś ") + l.folders(count) + l(" to Trash · ", " do Kosza · ") + l.bytes(sum)
+                   : l("Delete ", "Usuń ") + l.folders(count) + " · " + l.bytes(sum)
     }
 
     private func footer(chosen: [Finding], sum: Int64) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 1) {
                 Text(l("Selected ", "Wybrano ") + l.bytes(sum)).font(.headline).monospacedDigit()
-                Text(l("Items go to the Trash. You decide when to empty it.", "Pozycje trafią do Kosza. Ty decydujesz, kiedy go opróżnić."))
+                Text(useTrash ? l("Items go to the Trash. You decide when to empty it.", "Pozycje trafią do Kosza. Ty decydujesz, kiedy go opróżnić.")
+                              : l("Items are deleted permanently. You can switch to the Trash in Settings.", "Pozycje zostaną usunięte na stałe. W Ustawieniach możesz przełączyć na Kosz."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
@@ -445,9 +449,9 @@ struct ScanResultsView: View {
         let affected = Set(risky.flatMap { $0.sdk?.projects ?? [] }).sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
         return VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                Image(systemName: "trash.circle.fill").font(.system(size: 36)).foregroundStyle(risky.isEmpty ? Palette.flutterBlue : .orange)
+                Image(systemName: useTrash ? "trash.circle.fill" : "xmark.bin.circle.fill").font(.system(size: 36)).foregroundStyle(risky.isEmpty ? Palette.flutterBlue : .orange)
                 VStack(alignment: .leading) {
-                    Text(l("Move to Trash?", "Przenieść do Kosza?")).font(.title2.bold())
+                    Text(useTrash ? l("Move to Trash?", "Przenieść do Kosza?") : l("Delete permanently?", "Usunąć na stałe?")).font(.title2.bold())
                     Text(l.folders(chosen.count) + " · " + l.bytes(sum)).font(.headline).foregroundStyle(.secondary)
                 }
             }
@@ -507,12 +511,17 @@ struct ScanResultsView: View {
                     Label(l.regenerationCost(c), systemImage: c.icon).font(.callout)
                 }
                 if !force && chosen.contains(where: { $0.sdk != nil }) {
-                    Text(l("Before moving SDKs, Flutter Cleaner checks all locations again. Projects outside them, shell settings and CI may still use these versions.",
-                           "Przed przeniesieniem SDK Flutter Cleaner ponownie sprawdzi wszystkie lokalizacje. Projekty spoza nich, ustawienia powłoki i CI mogą nadal używać tych wersji."))
+                    Text(l("Before removing SDKs, Flutter Cleaner checks all locations again. Projects outside them, shell settings and CI may still use these versions.",
+                           "Przed usunięciem SDK Flutter Cleaner ponownie sprawdzi wszystkie lokalizacje. Projekty spoza nich, ustawienia powłoki i CI mogą nadal używać tych wersji."))
                         .font(.callout).foregroundStyle(.secondary)
                 }
                 Text(l("Every item is verified again. Changed items are skipped and listed in the report.", "Każda pozycja zostanie ponownie sprawdzona. Zmienione pozycje zostaną pominięte i wymienione w raporcie."))
                     .font(.callout).foregroundStyle(.secondary)
+                if !useTrash {
+                    Label(l("This can't be undone. To keep a way back, turn on Move to Trash in Settings.",
+                            "Tej operacji nie można cofnąć. Jeśli chcesz mieć możliwość przywrócenia, włącz „Przenoś do Kosza” w Ustawieniach."),
+                          systemImage: "exclamationmark.triangle").font(.callout)
+                }
             }
             HStack {
                 Spacer()

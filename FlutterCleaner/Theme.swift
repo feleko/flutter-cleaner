@@ -88,7 +88,7 @@ struct L10n {
         case "noAccess": return self("No permission for this folder", "Brak zgody na ten folder")
         case "unavailable": return self("Location unavailable", "Lokalizacja niedostępna")
         case "cancelled": return self("Cancelled", "Anulowano")
-        default: return self("Could not move to Trash", "Nie udało się przenieść do Kosza")
+        default: return self("Could not remove", "Nie udało się usunąć")
         }
     }
 }

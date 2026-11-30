@@ -71,6 +71,8 @@ struct ContentView: View {
     @AppStorage("language") private var language = "en"
     @AppStorage("scanTimings") private var timingsData = Data()
     @AppStorage("reminder") private var reminder = ReminderInterval.off.rawValue
+    /// Off by default: cleanup deletes permanently.
+    @AppStorage("useTrash") private var useTrash = false
     @State private var page: Page?
     @Environment(\.screenshot) private var screenshot
     init(model: ScanModel, page: Page = .overview) {
@@ -190,7 +192,7 @@ struct ContentView: View {
     private var progress: some View {
         Card(padding: 28) {
             VStack(alignment: .leading, spacing: 14) {
-                Text(model.cleaning ? (model.verifyingSDKs ? l("Checking SDK usage…", "Sprawdzanie powiązań SDK…") : l("Moving to Trash…", "Przenoszenie do Kosza…"))
+                Text(model.cleaning ? (model.verifyingSDKs ? l("Checking SDK usage…", "Sprawdzanie powiązań SDK…") : (useTrash ? l("Moving to Trash…", "Przenoszenie do Kosza…") : l("Deleting…", "Usuwanie…")))
                      : l("Scanning…", "Skanowanie…")).font(.largeTitle.bold())
                 if model.cleaning, !model.verifyingSDKs, let c = model.cleanupProgress, c.total > 0 {
                     ProgressView(value: Double(c.done), total: Double(c.total)).progressViewStyle(.linear)
@@ -220,8 +222,8 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 10) {
             Image(systemName: "wind").font(.system(size: 34, weight: .semibold))
             Text(l("Free up space taken by Flutter", "Odzyskaj miejsce zajęte przez Fluttera")).font(.system(size: 30, weight: .bold, design: .rounded))
-            Text(l("Find build outputs, Dart tool caches, unused pub packages and Flutter SDKs no project needs. Everything goes to the Trash, so nothing is lost by accident.",
-                   "Znajdź wyniki kompilacji, cache .dart_tool, nieużywane pakiety pub i wersje Flutter, których nie potrzebuje żaden projekt. Wszystko trafia do Kosza, więc nic nie zginie przypadkiem."))
+            Text(l("Find build outputs, Dart tool caches, unused pub packages and Flutter SDKs no project needs. SDKs in use stay protected, and every item is checked again right before it is removed.",
+                   "Znajdź wyniki kompilacji, cache .dart_tool, nieużywane pakiety pub i wersje Flutter, których nie potrzebuje żaden projekt. Używane SDK pozostają chronione, a każda pozycja jest ponownie sprawdzana tuż przed usunięciem."))
                 .opacity(0.9).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
                 Button { model.start() } label: {
@@ -249,7 +251,7 @@ struct ContentView: View {
                 HStack(spacing: 14) {
                     Image(systemName: "sparkles").font(.title).foregroundStyle(Palette.reclaimed)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(l("You have moved ", "Łącznie przeniesiono do Kosza ") + l.bytes(model.history.totalBytes) + l(" to Trash so far", "")).font(.headline)
+                        Text(l("You have cleaned ", "Łącznie wyczyszczono ") + l.bytes(model.history.totalBytes) + l(" so far", "")).font(.headline)
                         Text(l("Last cleanup ", "Ostatnie czyszczenie ") + l.date(last.date) + " · " + l.bytes(last.movedBytes)).font(.callout).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -268,7 +270,7 @@ struct ContentView: View {
                     step(2, l("Share the SDK stores and pub cache you use", "Udostępnij używane magazyny SDK i cache pub"), done: model.locations.contains { $0.kind != .projects }) {
                         page = .locations
                     }
-                    step(3, l("Scan, select and move to Trash", "Przeskanuj, zaznacz i przenieś do Kosza"), done: !model.history.sessions.isEmpty) {
+                    step(3, useTrash ? l("Scan, select and move to Trash", "Przeskanuj, zaznacz i przenieś do Kosza") : l("Scan, select and delete", "Przeskanuj, zaznacz i usuń"), done: !model.history.sessions.isEmpty) {
                         model.start()
                     }
                 }
@@ -364,7 +366,7 @@ struct ContentView: View {
             Spacer()
             if health != .ok || location.writable != true {
                 Button(l("Share again…", "Udostępnij ponownie…")) { model.regrant(location) }
-                    .help(l("Allows scanning and moving selected items to Trash", "Pozwala skanować i przenosić zaznaczone pozycje do Kosza"))
+                    .help(l("Allows scanning and removing selected items", "Pozwala skanować i usuwać zaznaczone pozycje"))
             }
             Button { model.remove(location.id) } label: { Image(systemName: "minus.circle") }
                 .buttonStyle(.borderless)
@@ -404,6 +406,18 @@ struct ContentView: View {
             }
             Card {
                 VStack(alignment: .leading, spacing: 10) {
+                    Label(l("Removing items", "Usuwanie pozycji"), systemImage: "trash").font(.headline)
+                    Toggle(l("Move to Trash instead of deleting", "Przenoś do Kosza zamiast usuwać"), isOn: $useTrash)
+                    Text(useTrash
+                         ? l("Items can be restored from the Trash, but they keep using disk space until you empty it in Finder.",
+                             "Pozycje można przywrócić z Kosza, ale zajmują miejsce, dopóki nie opróżnisz go w Finderze.")
+                         : l("Items are deleted permanently and the space is freed right away. Build folders and packages can be generated or downloaded again.",
+                             "Pozycje są usuwane na stałe, a miejsce zwalnia się od razu. Katalogi build i pakiety da się ponownie wygenerować lub pobrać."))
+                        .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Card {
+                VStack(alignment: .leading, spacing: 10) {
                     Label(l("Language", "Język"), systemImage: "globe").font(.headline)
                     Picker(l("Language", "Język"), selection: $language) {
                         Text("English").tag("en")
@@ -431,6 +445,7 @@ struct ContentView: View {
 /// In-app guide shown from the Help menu (⌘?).
 struct HelpView: View {
     @AppStorage("language") private var language = "en"
+    @AppStorage("useTrash") private var useTrash = false
     private var l: L10n { L10n(language: language) }
 
     private func topic(_ icon: String, _ title: String, _ text: String) -> some View {
@@ -459,12 +474,12 @@ struct HelpView: View {
                 topic("lock.open", l("Unlock everything", "Odblokuj wszystko"),
                       l("Turn this on to also select protected items: Flutter versions used by projects, your global version and pub packages of global tools. Everything can be downloaded again, but affected projects need fvm install / puro create / flutter pub get first. Use at your own risk.",
                         "Włącz, aby zaznaczać także pozycje chronione: wersje Flutter używane przez projekty, wersję globalną i pakiety narzędzi globalnych. Wszystko da się pobrać ponownie, ale projekty, których to dotyczy, będą najpierw wymagały fvm install / puro create / flutter pub get. Na własne ryzyko."))
-                topic("trash", l("4. Move to Trash (⌘⌫)", "4. Przenieś do Kosza (⌘⌫)"),
-                      l("Each item is verified again before it moves. Items changed since the scan are skipped and listed in the report. Space is freed when you empty the Trash in Finder.",
-                        "Każda pozycja jest ponownie sprawdzana przed przeniesieniem. Pozycje zmienione po skanie są pomijane i wymienione w raporcie. Miejsce zwalnia się po opróżnieniu Kosza w Finderze."))
+                topic("trash", useTrash ? l("4. Move to Trash (⌘⌫)", "4. Przenieś do Kosza (⌘⌫)") : l("4. Delete (⌘⌫)", "4. Usuń (⌘⌫)"),
+                      l("Each item is verified again right before it is removed. Items changed since the scan are skipped and listed in the report. By default items are deleted permanently and the space is freed at once. In Settings you can move them to the Trash instead, so they can be restored until you empty it.",
+                        "Każda pozycja jest ponownie sprawdzana tuż przed usunięciem. Pozycje zmienione po skanie są pomijane i wymienione w raporcie. Domyślnie pozycje są usuwane na stałe, a miejsce zwalnia się od razu. W Ustawieniach możesz zamiast tego przenosić je do Kosza, aby dało się je przywrócić do czasu jego opróżnienia."))
                 topic("clock.arrow.circlepath", l("History and reminders", "Historia i przypomnienia"),
-                      l("History shows how much you have moved to Trash in total and per month. In Settings you can turn on a weekly or monthly reminder to scan again.",
-                        "Historia pokazuje, ile łącznie i w każdym miesiącu przeniesiono do Kosza. W Ustawieniach możesz włączyć cotygodniowe lub comiesięczne przypomnienie o skanie."))
+                      l("History shows how much you have cleaned in total and per month. In Settings you can turn on a weekly or monthly reminder to scan again.",
+                        "Historia pokazuje, ile łącznie i w każdym miesiącu wyczyszczono. W Ustawieniach możesz włączyć cotygodniowe lub comiesięczne przypomnienie o skanie."))
                 topic("exclamationmark.triangle", l("Troubleshooting", "Rozwiązywanie problemów"),
                       l("If a location shows a warning, choose Share again in Locations. If an SDK stays protected as unverified, make sure all locations were scanned without skipped paths.",
                         "Gdy lokalizacja ma ostrzeżenie, wybierz „Udostępnij ponownie” w Lokalizacjach. Gdy SDK pozostaje chronione jako niesprawdzone, upewnij się, że wszystkie lokalizacje zostały przeskanowane bez pominiętych ścieżek."))

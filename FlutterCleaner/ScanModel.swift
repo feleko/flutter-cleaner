@@ -36,8 +36,10 @@ final class ScanModel: ObservableObject {
     let history: HistoryStore
     /// Injected in tests so no panel is shown.
     var requestWriteAccess: ((Location) -> URL?)?
-    /// Injected in tests so nothing lands in the user's real Trash.
-    var trashItem: TrashOperation = systemTrash
+    /// Injected in tests so nothing is really deleted. When nil, the "useTrash" setting picks Trash or permanent deletion.
+    var trashItem: TrashOperation?
+    /// Permanent deletion is the default; Settings can switch cleanup to the Trash.
+    var usesTrash: Bool { defaults.bool(forKey: "useTrash") }
     /// Test hook: called on the main actor when a cleanup phase has started and can be cancelled.
     var onCleanupPhase: ((CleanupPhase) -> Void)?
     /// Test hook: awaited by each scan worker before it reads the disk (`true` for quiet refreshes).
@@ -79,11 +81,11 @@ final class ScanModel: ObservableObject {
     private func purpose(_ kind: RootKind) -> String {
         switch kind {
         case .projects:
-            return l("Choose the folder that contains your Flutter projects. Flutter Cleaner reads it to find build outputs and can move the ones you select to Trash.",
-                     "Wskaż folder z projektami Flutter. Flutter Cleaner odczyta go, aby znaleźć wyniki kompilacji, i przeniesie do Kosza tylko te, które zaznaczysz.")
+            return l("Choose the folder that contains your Flutter projects. Flutter Cleaner reads it to find build outputs and can remove the ones you select.",
+                     "Wskaż folder z projektami Flutter. Flutter Cleaner odczyta go, aby znaleźć wyniki kompilacji, i usunie tylko te, które zaznaczysz.")
         case .pub:
-            return l("Choose your pub cache (~/.pub-cache or PUB_CACHE). Selected package versions can be moved to Trash.",
-                     "Wskaż cache pub (~/.pub-cache lub PUB_CACHE). Zaznaczone wersje pakietów będzie można przenieść do Kosza.")
+            return l("Choose your pub cache (~/.pub-cache or PUB_CACHE). Selected package versions can be removed.",
+                     "Wskaż cache pub (~/.pub-cache lub PUB_CACHE). Zaznaczone wersje pakietów będzie można usunąć.")
         default:
             return l("Choose the \(kind.rawValue) folder. Flutter Cleaner checks which projects use each Flutter version and protects them.",
                      "Wskaż folder \(kind.rawValue). Flutter Cleaner sprawdzi, które projekty używają każdej wersji Flutter, i je ochroni.")
@@ -151,7 +153,7 @@ final class ScanModel: ObservableObject {
         panel.canChooseFiles = false
         panel.showsHiddenFiles = true
         panel.directoryURL = URL(fileURLWithPath: location.path)
-        panel.message = l("Select this folder again to allow Flutter Cleaner to scan it and move selected items to Trash:\n", "Wskaż ten folder ponownie, aby Flutter Cleaner mógł go skanować i przenosić zaznaczone pozycje do Kosza:\n") + location.path
+        panel.message = l("Select this folder again to allow Flutter Cleaner to scan it and remove selected items:\n", "Wskaż ten folder ponownie, aby Flutter Cleaner mógł go skanować i usuwać zaznaczone pozycje:\n") + location.path
         panel.prompt = l("Allow", "Zezwól")
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         return applyRegrant(location, url: url)
@@ -278,7 +280,7 @@ final class ScanModel: ObservableObject {
     private enum Attempt { case moved, skip(CleanupSkip, String?), needsAccess }
     private struct Job { let finding: Finding; let location: Location?; var root: URL? }
 
-    /// Re-verifies every selected item, moves the eligible ones to Trash and records a report.
+    /// Re-verifies every selected item, deletes the eligible ones (or moves them to Trash, per Settings) and records a report.
     /// `force` is full-cleanup mode: protections are skipped, location and identity checks stay.
     /// `move` replaces the pub-package trash operation in tests.
     func trash(_ findings: [Finding], force: Bool = false, move: ((PubPackage, URL) throws -> Void)? = nil) {
@@ -349,6 +351,8 @@ final class ScanModel: ObservableObject {
             resolved[location.id] = url
         }
         var session = CleanupSession()
+        session.trashed = usesTrash
+        let remove = trashItem ?? (usesTrash ? systemTrash : systemDelete)
         func skip(_ f: Finding, _ reason: CleanupSkip, _ detail: String? = nil) -> CleanupSession.Skip {
             .init(name: f.name, path: f.url.path, reason: reason.rawValue, detail: detail)
         }
@@ -393,7 +397,7 @@ final class ScanModel: ObservableObject {
         }
         func run(_ jobs: [Job], offset: Int, baseBytes: Int64) async -> [Attempt] {
             if cleanupCancelled { return jobs.map { _ in .skip(.cancelled, nil) } }
-            let worker = Task.detached(priority: .userInitiated) { [fresh, sdkBlocked, trashItem] in
+            let worker = Task.detached(priority: .userInitiated) { [fresh, sdkBlocked, trashItem = remove] in
                 Self.work(jobs, force: force, fresh: fresh, sdkBlocked: sdkBlocked, move: move, trash: trashItem) { done, bytes, name in
                     Task { @MainActor in
                         self.cleanupProgress?.done = offset + done

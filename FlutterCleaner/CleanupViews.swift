@@ -17,7 +17,8 @@ struct CleanupResultView: View {
                 Image(systemName: session.moved.isEmpty ? "exclamationmark.circle.fill" : "checkmark.seal.fill")
                     .font(.system(size: 46))
                     .symbolEffect(.bounce, value: appeared)
-                Text(session.moved.isEmpty ? l("Nothing was moved", "Nic nie zostało przeniesione") : l("Moved to Trash", "Przeniesiono do Kosza"))
+                Text(session.moved.isEmpty ? l("Nothing was removed", "Nic nie zostało usunięte")
+                     : session.wentToTrash ? l("Moved to Trash", "Przeniesiono do Kosza") : l("Deleted", "Usunięto"))
                     .font(.title3.weight(.semibold))
                 Text(l.bytes(shown))
                     .font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit()
@@ -42,8 +43,11 @@ struct CleanupResultView: View {
                             Text((volume.change >= 0 ? "+" : "−") + l.bytes(abs(volume.change))).monospacedDigit().fontWeight(.semibold)
                         }
                     }
-                    Label(l("The Trash on the same disk still uses this space. Empty it in Finder when you are sure. Other apps can also change free space.",
-                            "Kosz na tym samym dysku nadal zajmuje to miejsce. Opróżnij go w Finderze, gdy będziesz mieć pewność. Na wolne miejsce wpływają też inne aplikacje."),
+                    Label(session.wentToTrash
+                          ? l("The Trash on the same disk still uses this space. Empty it in Finder when you are sure. Other apps can also change free space.",
+                              "Kosz na tym samym dysku nadal zajmuje to miejsce. Opróżnij go w Finderze, gdy będziesz mieć pewność. Na wolne miejsce wpływają też inne aplikacje.")
+                          : l("Other apps can also change free space, and APFS may release some of it with a short delay.",
+                              "Na wolne miejsce wpływają też inne aplikacje, a APFS może zwolnić część z niewielkim opóźnieniem."),
                           systemImage: "info.circle")
                         .font(.caption).foregroundStyle(.secondary)
                 }
@@ -71,7 +75,7 @@ struct CleanupResultView: View {
 
             HStack {
                 Image(systemName: "sparkles").foregroundStyle(Palette.reclaimed)
-                Text(l("Total moved to Trash with Flutter Cleaner: ", "Łącznie przeniesiono do Kosza z Flutter Cleaner: ") + l.bytes(lifetime))
+                Text(l("Total cleaned with Flutter Cleaner: ", "Łącznie wyczyszczono z Flutter Cleaner: ") + l.bytes(lifetime))
                     .fontWeight(.medium)
                 Spacer()
                 Button(l("Done", "Gotowe"), action: done).keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent).tint(Palette.flutterBlue)
@@ -97,14 +101,14 @@ struct HistoryView: View {
         VStack(alignment: .leading, spacing: 18) {
             Text(l("History", "Historia")).font(.largeTitle.bold())
             HStack(spacing: 12) {
-                stat(l("Total moved to Trash", "Łącznie przeniesiono do Kosza"), l.bytes(history.totalBytes), "sparkles", Palette.reclaimed)
+                stat(l("Total cleaned", "Łącznie wyczyszczono"), l.bytes(history.totalBytes), "sparkles", Palette.reclaimed)
                 stat(l("This month", "W tym miesiącu"), l.bytes(history.bytes(inMonthOf: Date())), "calendar", Palette.flutterBlue)
                 stat(l("Cleanups", "Czyszczenia"), l.number(history.sessions.count), "trash", Palette.sky)
             }
             if !history.sessions.isEmpty {
                 Card {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(l("Moved to Trash per month", "Przeniesione do Kosza w kolejnych miesiącach")).font(.headline)
+                        Text(l("Cleaned per month", "Wyczyszczono w kolejnych miesiącach")).font(.headline)
                         Chart(history.monthly(), id: \.month) { entry in
                             BarMark(x: .value(l("Month", "Miesiąc"), entry.month, unit: .month),
                                     y: .value(l("Size", "Rozmiar"), Double(entry.bytes) / 1_000_000_000))
@@ -127,7 +131,7 @@ struct HistoryView: View {
             Text(l("Cleanups", "Czyszczenia")).font(.title2.bold())
             if history.sessions.isEmpty {
                 Card {
-                    Label(l("Your cleanups will appear here with the space moved to Trash.", "Tutaj pojawią się Twoje czyszczenia i ilość miejsca przeniesionego do Kosza."), systemImage: "clock.arrow.circlepath")
+                    Label(l("Your cleanups will appear here with the space they cleaned.", "Tutaj pojawią się Twoje czyszczenia i ilość wyczyszczonego miejsca."), systemImage: "clock.arrow.circlepath")
                         .foregroundStyle(.secondary)
                 }
             }
@@ -151,6 +155,11 @@ struct HistoryView: View {
                     } label: {
                         HStack {
                             Text(l.date(session.date))
+                            if session.wentToTrash {
+                                Image(systemName: "trash").foregroundStyle(.secondary)
+                                    .help(l("Moved to Trash", "Przeniesiono do Kosza"))
+                                    .accessibilityLabel(l("Moved to Trash", "Przeniesiono do Kosza"))
+                            }
                             Spacer()
                             if !session.skipped.isEmpty {
                                 Text(l("skipped ", "pominięto ") + l.number(session.skipped.count)).font(.caption).foregroundStyle(.secondary)
